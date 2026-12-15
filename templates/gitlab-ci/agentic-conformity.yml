@@ -1,0 +1,29 @@
+# Contrôle de conformité du corpus de règles agentiques, pour GitLab CI.
+#
+# À copier dans le dépôt consommateur et à inclure depuis son .gitlab-ci.yml
+# (`include: local`). Le contrôle de MR reste hors ligne, comme sur GitHub.
+# La comparaison à la source tourne sur un pipeline planifié, à créer dans
+# Build > Pipeline schedules. Ajouter les `tags` de runner et l'étage (`test`
+# par défaut) si le dépôt les impose ; le workflow du dépôt doit créer les
+# pipelines de MR pour que le premier job y tourne.
+
+.agentic-rules:
+  image: debian:bookworm-slim
+
+agentic-rules:check:
+  extends: .agentic-rules
+  script:
+    - ./AGENTIC_RULES/agentic-rules.sh check .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+agentic-rules:remote:
+  extends: .agentic-rules
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends git ca-certificates
+  script:
+    - ./AGENTIC_RULES/agentic-rules.sh check . --remote
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"

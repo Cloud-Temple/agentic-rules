@@ -1,7 +1,7 @@
 # EPIC, Project et releases
 
-Charger ce complément si la tâche utilise un EPIC, un GitHub Project ou un train
-RC. Réutiliser le mode de pilotage et de livraison existant. Pour un nouveau
+Charger ce complément si la tâche utilise un EPIC, un Project (GitHub Project ou
+board GitLab) ou un train RC. Les équivalents par forge sont dans `WORKFLOW_GIT.md`. Réutiliser le mode de pilotage et de livraison existant. Pour un nouveau
 projet, la PR vers `main` suffit par défaut ; un train RC répond à un besoin
 d'intégration ou de validation de version explicite, pas au seul nombre de clients.
 
@@ -12,7 +12,7 @@ de livraison. Ses issues enfants portent les problèmes concrets ; les PR liées
 portent l'exécution. Garder visibles les enfants actifs et la PR de release
 éventuelle, sans recopier toutes les discussions dans l'EPIC.
 
-Utiliser la relation native de sous-issue GitHub lorsqu'elle est disponible.
+Utiliser la relation parent-enfant native de la forge lorsqu'elle est disponible.
 Une mention textuelle ne suffit pas à établir cette relation. Vérifier les
 enfants réels, avec pagination si nécessaire ; un total seul ne prouve pas leur
 identité. Une PR reste liée à une issue, elle ne devient pas une sous-issue.
@@ -26,6 +26,11 @@ Ne pas créer un Project ou des champs supplémentaires sans besoin de suivi.
 Si un Project existe, lire sa structure et utiliser son champ `Status` ; ne pas
 créer des labels de statut concurrents. Employer les valeurs ci-dessous si
 elles existent, ou leur équivalent documenté, sans réorganiser le board au passage.
+
+Sur un board GitLab dont les listes sont des labels, ces labels sont le statut.
+Un objet n'en porte qu'un : poser le nouveau et retirer l'ancien dans la même
+opération. Un label à portée (`statut::valeur`) remplace son voisin de lui-même ;
+un label ordinaire non, et l'objet apparaît alors dans deux colonnes.
 
 | Statut | Sens |
 | --- | --- |

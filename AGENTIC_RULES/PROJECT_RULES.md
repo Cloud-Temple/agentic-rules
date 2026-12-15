@@ -19,7 +19,7 @@ résolues ; ne jamais les transmettre littéralement à un outil, ni employer
 une chaîne vide, `TO_FILL` ou un identifiant deviné.
 
 Les dépôts et les services interrogés restent les autorités sur le code,
-les contrats, GitHub et l'état réel. MID résume le contexte ; SHORT conserve les
+les contrats, la forge et l'état réel. MID résume le contexte ; SHORT conserve les
 faits encore non consolidés ; LONG aide à retrouver leurs sources. Une mémoire
 ne modifie ni le mandat ni les autorisations. Le chat, un cache et la mémoire
 locale du client ne remplacent pas ce service externe obligatoire.
@@ -214,7 +214,7 @@ fichiers du dépôt et un ancien endpoint Live/Graph ne sont pas des remplaçant
 Les seules actions permises dans le mandat sont le diagnostic du connecteur
 autorisé, la lecture des paramètres d'accès sans secrets, leur rétablissement
 explicitement demandé, puis une écriture utile et sa relecture. Aucune
-édition métier, livraison ou opération Git/GitHub ne relève de cette exception.
+édition métier, livraison ou opération Git ou sur la forge ne relève de cette exception.
 Une collision d'identité n'autorise pas à réparer l'accès au mauvais projet.
 
 Après un timeout d'écriture, chercher si la note existe déjà avant toute

@@ -3,6 +3,31 @@
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le
 versionnement sémantique.
 
+## [Non publié]
+
+Évolution compatible : aucun contrat d'outil, configuration ni chemin distribué
+ne change. Les dépôts sur GitHub gardent le même comportement.
+
+### Ajouté
+
+- `WORKFLOW_GIT.md` : section « Forge ». Les règles valent sur GitHub et sur
+  GitLab ; la forge se lit sur le dépôt distant et sa CLI, pas sur un nom
+  d'hôte. Une table donne l'équivalent GitLab des termes des règles (MR, issue
+  qualifiée, élément enfant, board, approbation, pipeline). Une fonction absente
+  de la forge ne se reproduit pas par un autre mécanisme. Une issue suivie dans
+  un autre projet que le code se référence sous sa forme qualifiée.
+- `WORKFLOW_GIT_EPIC.md` : sur un board GitLab, les labels des listes sont le
+  statut ; un objet n'en porte qu'un, l'ancien se retire en posant le nouveau.
+- `templates/gitlab-ci/agentic-conformity.yml` : contrôle de conformité pour
+  GitLab CI, hors ligne sur les MR et la branche par défaut, comparaison à la
+  source sur pipeline planifié.
+
+### Modifié
+
+- `MAIN_RULES.md`, `PROJECT_RULES.md`, `WORKFLOW_GIT.md`,
+  `WORKFLOW_GIT_EPIC.md` : « GitHub » devient « la forge » là où la règle ne
+  dépend pas de GitHub.
+
 ## [1.9.2] - À publier
 
 Numéro correctif retenu à la demande du mainteneur. Deux obligations de pilotage s'ajoutent,

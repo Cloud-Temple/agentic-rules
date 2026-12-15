@@ -10,7 +10,7 @@ le contexte. Les chemins sont relatifs à la racine du projet.
 | --- | --- |
 | `AGENTIC_RULES/PROJECT_RULES.md` | Au démarrage pour accéder à la mémoire ; lors d'une opération mémoire. |
 | `AGENTIC_RULES/WORKFLOW_ENGINEERING.md` | Avant de modifier ou de revoir du code, une configuration, des règles ou une procédure. |
-| `AGENTIC_RULES/WORKFLOW_GIT.md` | Avant une opération Git ou GitHub. |
+| `AGENTIC_RULES/WORKFLOW_GIT.md` | Avant une opération Git ou sur la forge, GitHub ou GitLab. |
 | `AGENTIC_RULES/WORKFLOW_GIT_EPIC.md` | Si la tâche concerne un EPIC, un Project ou un train de release RC. |
 | `AGENTIC_RULES/REVIEWERS.md` | Avant de solliciter une revue indépendante. |
 | Le document désigné par `project.instructions_file` | Au démarrage, après `PROJECT_RULES.md`, quand ce champ porte un chemin. |
@@ -131,7 +131,7 @@ peut corriger ce champ. Ne pas le modifier pour débloquer le démarrage.
    indépendant de la réponse. Pour un choix courant et réversible, formuler
    l'hypothèse retenue et avancer.
 5. **Vérifier dans la bonne source.** Le dépôt décrit le code et les procédures ;
-   GitHub décrit les PR et leur état ; le système interrogé décrit son état réel.
+   la forge décrit les issues, les PR et leur état ; le système interrogé décrit son état réel.
    La mémoire sert à retrouver le contexte. Distinguer observation, hypothèse,
    intention et action effectivement exécutée.
 6. **Préserver l'existant.** Ne pas écraser le travail d'autrui, exposer de
