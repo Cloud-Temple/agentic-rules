@@ -1,8 +1,32 @@
-# Git et GitHub
+# Git, GitHub et GitLab
 
 Appliquer ce workflow lorsqu'un dépôt Git existe. Dans un espace non versionné,
 préserver les originaux et fournir des changements locaux vérifiables ; ne pas
 créer un dépôt, des issues ou un Project uniquement pour appliquer la procédure.
+
+## Forge
+
+Ces règles valent sur GitHub comme sur GitLab. La forge est celle du dépôt
+distant réellement configuré : la lire avec `git remote -v` et la confirmer par
+sa CLI, `gh` ou `glab`. Un nom d'hôte ne suffit pas, une instance GitLab peut
+porter n'importe quel domaine. Les termes des règles désignent leur équivalent :
+
+| Terme des règles | GitHub | GitLab |
+| --- | --- | --- |
+| PR | pull request | merge request (MR) |
+| Issue d'un autre projet | `owner/repo#N` | `groupe/projet#N` |
+| Sous-issue | sous-issue | élément enfant ou issue d'un epic, selon l'édition |
+| Project et son statut | Project, champ `Status` | board, statut natif ou labels de ses listes |
+| Revue formelle | review `Approve` ou `Request changes` | approbation et fils de discussion à résoudre |
+| CI requise | checks requis | pipeline et contrôles de fusion requis |
+
+Une fonction absente de la forge ou de son édition ne se reproduit pas par un
+autre mécanisme : appliquer la règle avec ce qui existe et signaler l'écart.
+
+Le suivi peut vivre dans un autre projet que le code, et une issue peut porter
+des PR de plusieurs dépôts. La référencer alors sous sa forme qualifiée, dans
+les liens comme dans les motifs de clôture : un `#N` nu désigne le projet de
+la PR, pas celui du suivi.
 
 ## Branches et changements locaux
 
@@ -13,7 +37,7 @@ créer un dépôt, des issues ou un Project uniquement pour appliquer la procéd
   dans le flux nominal, ou la branche RC du train actif. Réutiliser une branche
   de travail appropriée si elle existe déjà.
 - Aucun commit direct, merge local ni push forcé sur `main` ou une branche
-  partagée d'intégration. Les merges de ces branches passent par une PR GitHub.
+  partagée d'intégration. Les merges de ces branches passent par une PR sur la forge.
   Mettre à jour un `main` local propre avec `git pull --ff-only`.
 - Avant la PR, récupérer les changements distants et examiner l'écart avec la
   cible. Rebase ou synchronisation seulement si nécessaire, selon la convention
@@ -66,7 +90,8 @@ La PR présente le problème, le résultat obtenu, les tests réels et les risqu
 utiles au relecteur. Utiliser la langue publique du projet déclarée par `project.public_language`,
 ou à défaut la langue de l'utilisateur. Garder les
 arbitrages privés, données clients et informations confidentielles hors des
-artefacts publics. Pour un corps multiligne en CLI, préférer `--body-file`.
+artefacts publics. Pour un corps multiligne en CLI, le passer depuis un
+fichier : `--body-file` avec `gh`, `--description "$(cat fichier)"` avec `glab`.
 
 Pour lier une issue :
 
@@ -80,7 +105,7 @@ Pour lier une issue :
   laisser l'issue ouverte. Formulation sûre : `Refs #N — issue remains open`.
   Ne pas compter sur une négation ou un bloc de code pour neutraliser le motif.
 
-Vérifier le lien réel sur GitHub ; un titre de PR ne suffit pas. Après merge,
+Vérifier le lien réel sur la forge ; un titre de PR ne suffit pas. Après merge,
 vérifier les clôtures attendues et corriger une clôture manifestement accidentelle
 en laissant une explication. Ne pas conclure sur la seule sortie de la commande.
 
@@ -105,8 +130,8 @@ prête : contenu final, CI requise réussie, revue au niveau requis, blocages le
 et liens corrects. Fournir la PR, la cible, le SHA examiné et les limites utiles.
 
 Après le GO, vérifier que le contenu et la cible n'ont pas changé, que les
-contrôles applicables restent valides et que les protections GitHub sont
-satisfaites. Merger sur GitHub sans contourner ces protections. Ne pas demander
+contrôles applicables restent valides et que les protections de la forge sont
+satisfaites. Merger sur la forge sans contourner ces protections. Ne pas demander
 un second GO pour le même merge inchangé ; ne pas étendre ce GO à une autre PR.
 
 Après merge, vérifier la PR, les issues concernées et le Project s'il est utilisé.

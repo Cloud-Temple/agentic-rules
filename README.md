@@ -2,7 +2,7 @@
 
 Les règles de travail que suivent les agents sur les dépôts Cloud Temple :
 contrat de travail, mémoire Hivemind obligatoire (SHORT/MID/LONG), discipline d'ingénierie,
-workflow Git et GitHub, pilotage par EPIC et Project, relecteur indépendant.
+workflow Git sur GitHub ou GitLab, pilotage par EPIC et Project, relecteur indépendant.
 
 Ce dépôt est la source unique. Les autres dépôts en prennent une copie vendorée,
 identique à l'octet près, et un job de CI vérifie qu'elle n'a pas dérivé.
@@ -56,6 +56,9 @@ et l'empreinte de chaque fichier, puis crée la configuration à renseigner.
 
 Le vérificateur est vendoré avec le corpus, sous `AGENTIC_RULES/agentic-rules.sh`.
 Copier enfin `templates/workflows/agentic-conformity.yml` dans `.github/workflows/`.
+Sur GitLab, copier `templates/gitlab-ci/agentic-conformity.yml` dans le dépôt et
+l'inclure depuis `.gitlab-ci.yml` ; la comparaison à la source y tourne sur un
+pipeline planifié, à créer dans le projet.
 
 ## Mettre à jour
 
